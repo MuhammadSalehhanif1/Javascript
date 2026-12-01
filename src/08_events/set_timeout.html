@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h2> Set time out</h2>
+        <h1>hello world change in to ....</h1>
+        <button id="stop">Stop</button>
+    </div>
+
+
+</body>
+<script>
+    // learning settimeout and interval  and clear timeout and interval
+    // and ye core js nhi hy balki ye browser ka part ya api hy
+    // settimeout:one time hy chalega is timeperiod ke bad woh function only one time hy chalega
+    // setinterval: isme bah function hota hy and aik timeperid  ke bad woh function chalega phir time phir chalega 
+    // suppose one  ,
+    // example
+    const change=function(){
+        document.querySelector("h1").innerHTML="beatiful World"
+    }
+    const txt=setTimeout(change,1200)
+    document.querySelector("#stop").addEventListener("click",()=>{
+        clearTimeout(txt)
+        console.log("rukja");
+        document.querySelector("div").innerHTML+=`<h1> RUkJA</h1>`
+        
+    })
+    
+</script>
+</html>

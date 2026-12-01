@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h2> Set time out</h2>
+        <h1>1</h1>
+        <button id="start">start</button>
+        <button id="stop">Stop</button>
+
+    </div>
+
+
+</body>
+<script>
+    const start=document.querySelector("#start")
+    const stop=document.querySelector("#stop")
+    stop.disabled=true
+
+     let intervalId;
+   document.querySelector("#start").addEventListener("click",()=>{
+     start.disabled=true
+        stop.disabled=false
+ intervalId= setInterval(()=>{
+        console.log(Date.now(),"start");
+        
+
+        
+        
+    },1000)
+    
+   })
+     document.querySelector("#stop").addEventListener("click",()=>{
+         start.disabled=false
+        stop.disabled=true
+
+      
+        clearInterval(intervalId)
+     })
+
+
+    
+</script>
+</html>

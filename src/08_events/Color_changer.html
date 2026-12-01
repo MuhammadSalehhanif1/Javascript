@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Changer Project</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #start {
+            background-color: #28a745;
+            color: white;
+        }
+
+        #stop {
+            background-color: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Color Changer Project</h1>
+    
+    <div class="buttons">
+        <button id="start">Start</button>
+        <button id="stop">Stop</button>
+    </div>
+
+</body>
+<script>
+    const randomColor=function(){
+        const hex="0123456789ABCDEF"
+        let color="#"
+        for(let i=0;i < 6 ;i++){
+            color += hex[Math.floor(Math.random()*16)]
+        }
+     return color
+    }
+    // document.querySelector("#stop").disabled=true
+    let intervalId
+    const startchangingcolor=function(){
+       if (!intervalId) {
+        intervalId = setInterval(changecolor, 1000);
+    }
+        function changecolor(){
+        document.body.style.backgroundColor=randomColor()
+        }
+//  document.querySelector("#start").disabled=true
+//     document.querySelector("#stop").disabled=false
+
+        
+    }
+    const stopchangingcolor=function(){
+        clearInterval(intervalId)
+        intervalId=null;
+    //      document.querySelector("#start").disabled=false
+    // document.querySelector("#stop").disabled=true
+
+    }
+
+    document.querySelector("#start").addEventListener("click",startchangingcolor)
+   document.querySelector("#stop").addEventListener("click",stopchangingcolor)
+
+
+</script>
+</html>
