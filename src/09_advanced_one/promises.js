@@ -60,3 +60,7 @@ promiseFour
     
 })
 .catch((err)=>console.log(err))
+.finally(()=>{
+    console.log("your promises is finaaly resolve or reject bcz finallay always run in all position and condition");
+    
+})
