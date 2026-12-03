@@ -128,6 +128,10 @@ fetch("https://jsonplaceholder.typicode.com/users")
 // console.log(data);
 data.forEach((user)=>{
     console.log(user.username);
+    const li=document.createElement("li")
+    li.textContent=user.username
+    document.querySelector("ul").appendChild(li)
+
     
 })
 
